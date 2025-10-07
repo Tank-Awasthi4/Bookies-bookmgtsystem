@@ -1,0 +1,172 @@
+{
+  "collection": [
+    {
+      "name": "Signup User",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/signup",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"name\":\"Test User\",\"email\":\"test@example.com\",\"password\":\"password123\"}"
+      }
+    },
+    {
+      "name": "Login User",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"email\":\"test@example.com\",\"password\":\"password123\"}"
+      }
+    },
+    {
+      "name": "Logout User",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/logout",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Get All Users",
+      "method": "GET",
+      "url": "http://localhost:5000/api/users",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Create User (Admin)",
+      "method": "POST",
+      "url": "http://localhost:5000/api/users",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"name\":\"New User\",\"email\":\"newuser@example.com\",\"password\":\"password123\",\"role\":\"user\"}"
+      }
+    },
+    {
+      "name": "Update User Role",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/users/USER_ID_HERE/role",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"role\":\"admin\"}"
+      }
+    },
+    {
+      "name": "Get All Books",
+      "method": "GET",
+      "url": "http://localhost:5000/api/books"
+    },
+    {
+      "name": "Search Books",
+      "method": "GET",
+      "url": "http://localhost:5000/api/books/search?title=SEARCH_TERM_HERE"
+    },
+    {
+      "name": "Create Book (Admin)",
+      "method": "POST",
+      "url": "http://localhost:5000/api/books",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"title\":\"Sample Book\",\"author\":\"Author Name\",\"genre\":\"Fiction\",\"isbn\":\"978-1234567890\",\"totalCopies\":10,\"borrowFee\":5.0}"
+      }
+    },
+    {
+      "name": "Borrow Book",
+      "method": "POST",
+      "url": "http://localhost:5000/api/borrowings",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"bookId\":\"BOOK_ID_HERE\"}"
+      }
+    },
+    {
+      "name": "Return Book",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/borrowings/return/BORROWING_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Add Review",
+      "method": "POST",
+      "url": "http://localhost:5000/api/reviews",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"bookId\":\"BOOK_ID_HERE\",\"rating\":5,\"comment\":\"Great book!\"}"
+      }
+    }
+  ]
+}

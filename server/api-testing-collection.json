@@ -1,0 +1,420 @@
+{
+  "collection": [
+    {
+      "name": "Signup User with Role",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/signup",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"name\":\"Test User\",\"email\":\"test@example.com\",\"password\":\"Password123!\",\"role\":\"user\"}"
+      }
+    },
+    {
+      "name": "Signup Admin",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/signup",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"name\":\"Admin User\",\"email\":\"admin@example.com\",\"password\":\"AdminPass123!\",\"role\":\"admin\"}"
+      }
+    },
+    {
+      "name": "Login User",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"email\":\"test@example.com\",\"password\":\"Password123!\"}"
+      }
+    },
+    {
+      "name": "Login Admin",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"email\":\"admin@example.com\",\"password\":\"AdminPass123!\"}"
+      }
+    },
+    {
+      "name": "Logout",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/logout",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Get User Profile",
+      "method": "GET",
+      "url": "http://localhost:5000/api/users/me",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Update User Profile",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/users/me",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"name\":\"Updated Name\"}"
+      }
+    },
+    {
+      "name": "Get All Users (Admin)",
+      "method": "GET",
+      "url": "http://localhost:5000/api/users?page=1&limit=10",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Search Users (Admin)",
+      "method": "GET",
+      "url": "http://localhost:5000/api/users/search?query=test&role=user&page=1&limit=10",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Get User by ID (Admin)",
+      "method": "GET",
+      "url": "http://localhost:5000/api/users/USER_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Update User (Admin)",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/users/USER_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"name\":\"Updated User\",\"role\":\"admin\"}"
+      }
+    },
+    {
+      "name": "Delete User (Admin)",
+      "method": "DELETE",
+      "url": "http://localhost:5000/api/users/USER_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Get All Books",
+      "method": "GET",
+      "url": "http://localhost:5000/api/books?page=1&limit=10"
+    },
+    {
+      "name": "Search Books",
+      "method": "GET",
+      "url": "http://localhost:5000/api/books/search?query=fiction&genre=Fiction&availableOnly=true&limit=10"
+    },
+    {
+      "name": "Get Book by ID",
+      "method": "GET",
+      "url": "http://localhost:5000/api/books/BOOK_ID_HERE"
+    },
+    {
+      "name": "Create Book (Admin)",
+      "method": "POST",
+      "url": "http://localhost:5000/api/books",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"title\":\"Sample Book\",\"author\":\"Author Name\",\"genre\":\"Fiction\",\"isbn\":\"978-1234567890\",\"totalCopies\":10,\"borrowFee\":5.0}"
+      }
+    },
+    {
+      "name": "Update Book (Admin)",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/books/BOOK_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"title\":\"Updated Book\",\"totalCopies\":15}"
+      }
+    },
+    {
+      "name": "Delete Book (Admin)",
+      "method": "DELETE",
+      "url": "http://localhost:5000/api/books/BOOK_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Borrow Book",
+      "method": "POST",
+      "url": "http://localhost:5000/api/borrowings/borrow",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"bookId\":\"BOOK_ID_HERE\"}"
+      }
+    },
+    {
+      "name": "Return Book",
+      "method": "POST",
+      "url": "http://localhost:5000/api/borrowings/return",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"borrowingId\":\"BORROWING_ID_HERE\"}"
+      }
+    },
+    {
+      "name": "Get My Borrowings",
+      "method": "GET",
+      "url": "http://localhost:5000/api/borrowings/my-borrowings",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Get All Borrowings (Admin)",
+      "method": "GET",
+      "url": "http://localhost:5000/api/borrowings?status=active&userId=USER_ID_HERE&bookId=BOOK_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Get Borrowing by ID (Admin)",
+      "method": "GET",
+      "url": "http://localhost:5000/api/borrowings/BORROWING_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Update Borrowing (Admin)",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/borrowings/BORROWING_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"status\":\"returned\"}"
+      }
+    },
+    {
+      "name": "Delete Borrowing (Admin)",
+      "method": "DELETE",
+      "url": "http://localhost:5000/api/borrowings/BORROWING_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Create Review",
+      "method": "POST",
+      "url": "http://localhost:5000/api/reviews",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"bookId\":\"BOOK_ID_HERE\",\"rating\":5,\"comment\":\"Great book!\"}"
+      }
+    },
+    {
+      "name": "Get Reviews by Book",
+      "method": "GET",
+      "url": "http://localhost:5000/api/reviews/books/BOOK_ID_HERE"
+    },
+    {
+      "name": "Update Review",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/reviews/REVIEW_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\"rating\":4,\"comment\":\"Updated review\"}"
+      }
+    },
+    {
+      "name": "Delete Review",
+      "method": "DELETE",
+      "url": "http://localhost:5000/api/reviews/REVIEW_ID_HERE",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Approve Review (Admin)",
+      "method": "PUT",
+      "url": "http://localhost:5000/api/reviews/REVIEW_ID_HERE/approve",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Get All Reviews (Admin)",
+      "method": "GET",
+      "url": "http://localhost:5000/api/reviews/all",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    },
+    {
+      "name": "Filter Reviews (Admin)",
+      "method": "GET",
+      "url": "http://localhost:5000/api/reviews/filter?bookId=BOOK_ID_HERE&approved=true&rating=5",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_ADMIN_JWT_TOKEN_HERE"
+        }
+      ]
+    }
+  ]
+}

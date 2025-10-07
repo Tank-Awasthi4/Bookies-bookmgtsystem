@@ -1,0 +1,14 @@
+const express = require('express');
+const reviewController = require('../controllers/reviewController');
+const { protect, role } = require('../middleware/authMiddleware');
+const router = express.Router();
+router.get('/books/:bookId', reviewController.getReviewsByBook); 
+router.post('/', protect, reviewController.createReview); 
+router.get('/user/:bookId', protect, reviewController.getUserReviewForBook); 
+router.put('/:id', protect, reviewController.updateReview); 
+router.delete('/:id', protect, reviewController.deleteReview); 
+router.get('/pending', protect, role('admin'), reviewController.getPendingReviews.bind(reviewController)); 
+router.put('/:id/approve', protect, role('admin'), reviewController.approveReview); 
+router.get('/all', protect, role('admin'), reviewController.getAllReviews); 
+router.get('/filter', protect, role('admin'), reviewController.filterReviews); 
+module.exports = router;

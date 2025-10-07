@@ -1,0 +1,236 @@
+/* Import Bootstrap CSS first */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* GLOBAL STYLES */
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f8f9fa; /* Light grey background */
+}
+
+/* LOGIN PAGE CONTAINER */
+.login-page-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Background image for a bookish/cozy feel */
+  background: url('https://source.unsplash.com/random/1920x1080/?books,library,vintage') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+
+/* Optional: Add an overlay to the background image for better readability */
+.login-page-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+}
+
+/* LOGIN CARD STYLING */
+.login-card {
+  border-radius: 15px; /* Softer rounded corners */
+  background: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Deeper shadow */
+  backdrop-filter: blur(5px); /* Frosted glass effect */
+  max-width: 400px; /* Max width for the card */
+  width: 100%; /* Ensure it takes full width on smaller screens */
+  z-index: 10; /* Ensure card is above the overlay */
+}
+
+/* HEADING AND TEXT STYLES */
+.bookies-heading {
+  font-family: 'Georgia', serif; /* Classic font for "Bookies" */
+  color: #343a40; /* Dark grey */
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.text-muted {
+  font-size: 0.95rem;
+  color: #6c757d !important;
+}
+
+/* FORM CONTROL STYLES */
+.form-label-custom {
+  font-weight: 600;
+  color: #495057;
+}
+
+.form-control-custom {
+  border-radius: 8px;
+  border-color: #ced4da;
+  padding: 0.75rem 1rem;
+}
+
+.form-control-custom:focus {
+  border-color: #6a4c93; /* A pleasant purple for focus */
+  box-shadow: 0 0 0 0.25rem rgba(106, 76, 147, 0.25);
+}
+
+/* BUTTON STYLES */
+.login-button {
+  background-color: #6a4c93; /* Deep purple */
+  border-color: #6a4c93;
+  font-weight: bold;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.login-button:hover {
+  background-color: #5c417c; /* Slightly darker purple on hover */
+  border-color: #5c417c;
+  transform: translateY(-2px); /* Subtle lift effect */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.login-button:disabled {
+  background-color: #a8a8a8;
+  border-color: #a8a8a8;
+}
+
+/* LINK STYLES */
+.auth-link {
+  color: #6a4c93; /* Match button color */
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.auth-link:hover {
+  color: #4a3361; /* Darker purple on hover */
+  text-decoration: underline;
+}
+
+/* Optional: Logo styling */
+.login-logo {
+  max-width: 120px;
+  height: auto;
+}
+
+/* THEME STYLES */
+/* Light Theme (default) */
+body.light {
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+body.light .navbar {
+  background-color: #ffffff !important;
+  color: #212529;
+}
+
+body.light .navbar .navbar-brand,
+body.light .navbar .nav-link,
+body.light .navbar .navbar-text {
+  color: #212529 !important;
+}
+
+body.light .card {
+  background-color: #ffffff;
+  color: #212529;
+}
+
+body.light .btn-outline-secondary {
+  color: #6c757d;
+  border-color: #6c757d;
+}
+
+body.light .btn-outline-secondary:hover {
+  background-color: #6c757d;
+  color: #ffffff;
+}
+
+/* Dark Theme */
+body.dark {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+body.dark .navbar {
+  background-color: #1f1f1f !important;
+  color: #ffffff;
+  border-bottom: 1px solid #333;
+}
+
+body.dark .navbar .navbar-brand,
+body.dark .navbar .nav-link,
+body.dark .navbar .navbar-text {
+  color: #ffffff !important;
+}
+
+body.dark .navbar .navbar-text {
+  color: #ffffff !important;
+}
+
+body.dark .card {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border: 1px solid #333;
+}
+
+body.dark .btn-outline-secondary {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+body.dark .btn-outline-secondary:hover {
+  background-color: #ffffff;
+  color: #121212;
+}
+
+body.dark .btn-primary {
+  background-color: #bb86fc;
+  border-color: #bb86fc;
+}
+
+body.dark .btn-primary:hover {
+  background-color: #9d4edd;
+  border-color: #9d4edd;
+}
+
+body.dark .btn-outline-primary {
+  color: #bb86fc;
+  border-color: #bb86fc;
+}
+
+body.dark .btn-outline-primary:hover {
+  background-color: #bb86fc;
+  color: #121212;
+}
+
+body.dark .btn-outline-danger {
+  color: #cf6679;
+  border-color: #cf6679;
+}
+
+body.dark .btn-outline-danger:hover {
+  background-color: #cf6679;
+  color: #121212;
+}
+
+body.dark .text-muted {
+  color: #b0b0b0 !important;
+}
+
+body.dark .border-top {
+  border-top-color: #333 !important;
+}
+
+body.dark .shadow-sm {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Home page background for dark theme */
+body.dark .home-page-container {
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80);
+}
+
+body.dark .home-page-container::before {
+  background: rgba(0, 0, 0, 0.6);
+}
